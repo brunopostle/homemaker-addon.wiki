@@ -56,8 +56,106 @@ Now add a *Wall Type*, since this Window is designed for a thicker wall than the
 
 ![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/6ac94bb0-b2a9-4d91-86e0-262a491b3061)
 
-Then set this as a *Window Type*:
+Then set this as a *Wall Type* with a name `BRICK440`:
 
 ![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/57535c2b-9dda-469d-98b8-cac164ae7667)
 
-Wall Types typically don't have a *Representation* like a Window, instead they usually have a *Material Layer Set* that consists of multiple *Material Layers*, each with a set *Thickness* and *Material*.
+Wall Types typically don't have a *Representation* like a Window, instead they usually have a *Material Layer Set* that consists of multiple *Material Layers*, each with a set *Thickness* and *Material*. This wall has a single 0.44 metre thick layer with a *Brick* Material (Note that you can't create a Material with an empty Blender Object, so you may have to create a temporary object to add a Material to the scene, then delete it later):
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/946cc202-2a43-498f-800f-36636c40fcfa)
+
+Now we need to configure Homemaker to use these *Types*, first create a file called `families.yml`, this contains a single *family* called `mullioned window`, with a single *Type* (the `MULLION4` Window Type created earlier). Homemaker needs to know the `width` and `height` of the opening, the minimum `side` space between windows and the minimum `end` space at the corner of walls:
+
+```YAML
+---
+mullioned window:
+  -
+    name: MULLION4
+    height: 1.985
+    width: 2.505
+    side: 0.8
+    end: 0.6
+```
+
+The we need another file called `openings.yml` to tell Homemaker which families to use for each space type:
+
+```YAML
+---
+kitchen outside window:
+  name: mullioned window
+  type: window
+  cill: 1.05
+living outside window:
+  name: mullioned window
+  type: window
+  cill: 0.75
+circulation outside window:
+  name: mullioned window
+  type: window
+  cill: 0.75
+bedroom outside window:
+  name: mullioned window
+  type: window
+  cill: 0.75
+toilet outside window:
+  name: mullioned window
+  type: window
+  cill: 1.05
+```
+
+..and finally anther `traces.yml` file to tell Homemaker to use our `BRICK440` *Wall Type* for the `outside` condition (the second `exterior` entry is used to override the `exterior` wall definition in the parent style, otherwise both walls will be drawn):
+
+```YAML
+---
+BRICK440:
+  class: Wall
+  ifc: IfcWall
+  condition: external
+  offset: -0.36
+  do_populate_exterior_openings: 1
+exterior:
+  class: Wall
+  ifc: IfcWall
+  condition: noop
+```
+
+This should now work as a Homemaker style, when modelling the *CellComplex* add a blender material called `foxhouse` to faces that you want to model using this style.
+
+We actually want a range of Window Types with different widths, so copy the existing Window Type and create some narrower versions:
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/ece55a12-30c8-48aa-87f7-96aeb2755393)
+
+Edit the `families.yml` file to add these alternative *Window Types* to the `mullioned window` family:
+
+```YAML
+---
+mullioned window:
+  -
+    name: MULLION4
+    height: 1.985
+    width: 2.505
+    side: 0.8
+    end: 0.6
+  -
+    name: MULLION3
+    height: 1.985
+    width: 1.905
+    side: 0.8
+    end: 0.6
+  -
+    name: MULLION2
+    height: 1.985
+    width: 1.305
+    side: 0.8
+    end: 0.6
+  -
+    name: MULLION1
+    height: 1.985
+    width: 0.705
+    side: 0.8
+    end: 0.6
+```
+
+Type Representations can use multiple Materials, so here I have added an additional Blender Material slot for a `Timber` material with a blue colour and an equivalent IFC Material and assigned it to the Window frames in each of the Window Types:
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/d41d725d-62bf-474c-a9f2-523225ba3c5f)

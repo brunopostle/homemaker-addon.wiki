@@ -159,3 +159,11 @@ mullioned window:
 Type Representations can use multiple Materials, so here I have added an additional Blender Material slot for a `Timber` material with a blue colour, and an equivalent IFC Material; and assigned it to the Window frames in each of the Window Types in `library.ifc`:
 
 ![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/d41d725d-62bf-474c-a9f2-523225ba3c5f)
+
+Now you can use this style to model buildings in the Homemaker add-on:
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/83935fda-d9c9-4bac-9294-0d402dd5b2d0)
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/06c6d090-0166-448b-b369-8897ec142957)
+
+Bruno Postle <bruno@postle.net> June 2023

@@ -16,4 +16,13 @@ This is just a blender object, we need to add it to the IFC project as a *Window
 
 ![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/dacf8380-5f4f-46fc-81f5-71a4c3fdbd6d)
 
-Give it a name, this will be used as a key later on: `IfcWindowType/MULLION4`.
+Give it a name, this will be used as a key later on: `IfcWindowType/MULLION4`
+
+IFC objects can have multiple *Representations*, initially there is just a general `Model\Body\MODEL_VIEW` *Representation*.
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/1bb48637-dbb0-4a5b-aea7-d10b25f499c8)
+
+..BlenderBIM also creates a `Model\Box\MODEL_VIEW` *Representation*, which is just a rectangular bounding-box of our Window, click on the *Switch Representation* button to see this:
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/7a53b033-1a34-4d3c-98d8-ad84471d044b)
+

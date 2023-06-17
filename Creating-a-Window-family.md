@@ -1,6 +1,6 @@
 A Homemaker add-on style is a sub-folder of the `share/` folder, the sub-folder name is the key used to assign styles in blender. The style inherits from parent folder(s), so can contain full or partial style information as needed.
 
-This HOWTO follows creation of a new style containing a Window family and a wall style. BlenderBIM is changing rapidly, so this workflow may be a bit different in later versions. You can follow this HOWTO by cloning the Homemaker add-on repository and opening the `share/foxhouse/library.ifc` file in BlenderBIM. Each step has been saved as a separate Git revision, so you can replay each step using the IFC Git panel:
+This HOWTO follows creation of a new style containing a Window family and a wall style. BlenderBIM is changing rapidly, so this workflow may be a bit different in later versions. You can follow this HOWTO by cloning the Homemaker add-on repository and opening the `share/foxhouse/library.ifc` file in BlenderBIM. Each step has been saved as a separate Git revision, so you can replay this HOWTO using the IFC Git panel:
 
 ![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/47270dde-972d-4733-8a83-f359961286d6)
 
@@ -26,3 +26,12 @@ IFC objects can have multiple *Representations*, initially there is just a gener
 
 ![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/7a53b033-1a34-4d3c-98d8-ad84471d044b)
 
+Switch back to the `Model\Body\MODEL_VIEW` *Representation*, we are going to use this as a basis to create a couple more *Representations* that will be used to cut openings in walls since our Window opening is not a simple rectangular hole.
+
+BlenderBIM and Homemaker will use a `Model\Profile\ELEVATION_VIEW` context as an outline to extrude an opening to cut in a wall, add this *Representation Context* to our `MULLION4` *Window Type*:
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/73f9cd3f-cc94-4401-87ae-a1d80880b1c3)
+
+
+
+BlenderBIM creates several *Representation Contexts* when you start a new project, but Homemaker uses

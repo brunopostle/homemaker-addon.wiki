@@ -32,6 +32,32 @@ BlenderBIM and Homemaker will use a `Model\Profile\ELEVATION_VIEW` context as an
 
 ![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/73f9cd3f-cc94-4401-87ae-a1d80880b1c3)
 
+Switch to this representation, this *Profile* is initially a wireframe version of the *Body*:
 
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/ebef7dcc-d807-479e-9e55-50642283c68d)
 
-BlenderBIM creates several *Representation Contexts* when you start a new project, but Homemaker uses
+Clean this up to be just the opening shape you want to cut in walls:
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/fa19f0fe-5fd5-4db8-b48a-12ae7219524d)
+
+The Homemaker add-on will use this *Profile* to generate openings, but for more complex Windows (like ours) you can create a full 3D shape that will be used to cut the opening, this needs to be stored as a `Model\Clearance\MODEL_VIEW` *Representation*. BlenderBIM creates several *Representation Contexts* when you start a new project, but not this *Clearance* context, so you need to create this in the *Scene Properties*:
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/0b693a27-f26e-4c6b-937e-5b203e90bffc)
+
+Then, similar to the *Profile Representation*, add a *Clearance Represenation* that defines the opening cut for our Window:
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/228e18b8-47cd-40fa-b54e-4782076a8e94)
+
+Our Window needs to have a *Material*, in the *Material Properties*, assign a Blender Material called *Sandstone* to the material, give it a colour, then create an *IFC Material*:
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/c4a1bb51-ebc1-4a01-a814-96104570e415)
+
+Now add a *Wall Type*, since this Window is designed for a thicker wall than the Homemaker default outside wall. Start by creating an empty Type:
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/6ac94bb0-b2a9-4d91-86e0-262a491b3061)
+
+Then set this as a *Window Type*:
+
+![image](https://github.com/brunopostle/homemaker-addon/assets/1747315/57535c2b-9dda-469d-98b8-cac164ae7667)
+
+Wall Types typically don't have a *Representation* like a Window, instead they usually have a *Material Layer Set* that consists of multiple *Material Layers*, each with a set *Thickness* and *Material*.
